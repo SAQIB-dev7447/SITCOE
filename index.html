@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITCOE Engineering College, Ichalkaranji</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Top Header Bar */
+        .top-header {
+            background: #2d1300;
+            color: #fff;
+            padding: 10px 0;
+            font-size: 0.85rem;
+        }
+
+        .top-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .top-header-left span {
+            margin-right: 20px;
+        }
+
+        .top-header-right a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+
+        .top-header-right a:hover {
+            color: #ffd700;
+        }
+
+        /* Main Header */
+        .main-header {
+            background: #fff;
+            padding: 20px 0;
+            border-bottom: 3px solid #e65100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .institute-name h6 {
+            color: #666;
+            font-size: 0.75rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .institute-name h2 {
+            color: #e65100;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .institute-name p {
+            color: #666;
+            font-size: 0.75rem;
+            line-height: 1.4;
+        }
+
+        /* Navigation */
+        .main-nav {
+            background: #e65100;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-menu > li {
+            position: relative;
+        }
+
+        .nav-menu > li > a {
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 12px;
+            display: block;
+            transition: background 0.3s;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .nav-menu > li > a:hover {
+            background: #bf360c;
+        }
+
+        .arrow {
+            font-size: 0.7rem;
+            margin-left: 5px;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            min-width: 250px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            list-style: none;
+            display: none;
+            z-index: 1001;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li a {
+            color: #333;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            transition: background 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .dropdown-menu li a:hover {
+            background: #f0f0f0;
+            color: #e65100;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            border: 1px solid transparent;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #fff;
+        }
+
+        .btn-primary {
+            background: #ffd700;
+            color: #e65100;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background: #ffed4e;
+            border-color: #ffd700;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 4px;
+            padding: 10px;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            transition: all 0.3s;
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            background: #1a1a2e;
+        }
+
+        .slider-container {
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide:nth-child(1) {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+        }
+
+        .slide:nth-child(2) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .slide:nth-child(3) {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-content {
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .slide-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .slide-content p {
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Slider Controls */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.3);
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .slider-btn:hover {
+            background: rgba(255,255,255,0.5);
+        }
+
+        .slider-btn.prev {
+            left: 20px;
+        }
+
+        .slider-btn.next {
+            right: 20px;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background: #fff;
+        }
+
+        /* Quick Links Section */
+        .quick-links {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .quick-links .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .quick-link-card {
+            background: #fff;
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .quick-link-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .quick-link-card h3 {
+            color: #6e6695e9;
+            margin-bottom: 10px;
+        }
+
+        .quick-link-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            color: #e65100;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            color: #e65100;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .about-image .image-placeholder {
+            height: 400px;
+            background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+
+        /* News & Events */
+        .news-events {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .news-events h2 {
+            text-align: center;
+            color: #e65100;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .news-image .image-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        .news-content {
+            padding: 20px;
+        }
+
+        .news-date {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        .news-content h3 {
+            color: #e65100;
+            margin: 10px 0;
+        }
+
+        .news-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: #e65100;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .read-more:hover {
+            color: #ff9800;
+        }
+
+        /* Departments Section */
+        .departments {
+            padding: 80px 0;
+        }
+
+        .departments h2 {
+            text-align: center;
+            color: #e65100;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .dept-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .dept-card:hover {
+            border-color: #ff9800;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .dept-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .dept-card h3 {
+            color: #e65100;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .dept-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .main-footer {
+            background: #2d1300;
+            color: #fff;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .footer-col p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #f5f4ee;
+        }
+
+        .contact-info li {
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icon {
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            transition: background 0.3s;
+        }
+
+        .social-icon:hover {
+            background: rgba(255,215,0,0.3);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #ccc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                height: 100vh;
+                background: #e65100;
+                flex-direction: column;
+                padding: 60px 0 20px;
+                transition: left 0.3s;
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu > li > a {
+                padding: 15px 30px;
+            }
+
+            .dropdown-menu {
+                position: static;
+                display: none;
+                box-shadow: none;
+                background: rgba(0,0,0,0.2);
+            }
+
+            .dropdown.active .dropdown-menu {
+                display: block;
+            }
+
+            .nav-buttons {
+                position: fixed;
+                bottom: 0;
+                left: -100%;
+                width: 80%;
+                background: #e65100;
+                padding: 20px;
+                flex-direction: column;
+                transition: left 0.3s;
+            }
+
+            .nav-buttons.active {
+                left: 0;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .slide-content h1 {
+                font-size: 2rem;
+            }
+
+            .slide-content p {
+                font-size: 1rem;
+            }
+
+            .institute-name h2 {
+                font-size: 1.2rem;
+            }
+
+            .institute-name p {
+                font-size: 0.65rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .top-header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .top-header-left span {
+                display: block;
+                margin: 5px 0;
+            }
+
+            .top-header-right {
+                margin-top: 10px;
+            }
+
+            .logo-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .slider-btn {
+                padding: 10px 15px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Header Bar -->
+    <div class="top-header">
+        <div class="container">
+            <div class="top-header-left">
+                <span>Toll Free: 1800-233-1419</span>
+                <span>(2322)- 253000/01</span>
+                <span>contact@sitcoe.ac.in</span>
+                <span>Institute Code: EN-6317</span>
+            </div>
+            <div class="top-header-right">
+                <a href="#alumni">Alumni</a>
+                <a href="#fees">FRA Approved Fees</a>
+                <a href="#recruitment">Recruitment</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="sitlogo.jpeg" alt="SITCOE Logo" style="height: 80px; width: auto; max-width: 100%; border-radius: 50%; object-fit: contain;">
+                </div>
+                <div class="institute-name">
+                    <h6>Shri Shamrao Patil Yadravkar Educational & Charitable Trust's</h6>
+                    <h2>SHARAD Institute Of Technology College Of Engineering</h2>
+                    <p>An Autonomous Institute | NBA Accredited Programmes | An 'A' Grade Institute Accredited By NAAC | An ISO 9001:2015 Accredited Institute | Recognized u/s 2(f) & 12(B) Of The UGC Act 1956</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li class="dropdown">
+                    <a href="#about">About Us</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#leadership">Leadership</a></li>
+                        <li><a href="#vision">Vision & Mission</a></li>
+                        <li><a href="#governing">Governing Body</a></li>
+                        <li><a href="#aicte">AICTE Approvals</a></li>
+                        <li><a href="#trust">About Trust</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#academics">Academics</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#admissions">Admission Notifications</a></li>
+                        <li><a href="#programs">Program Offered</a></li>
+                        <li><a href="#syllabus">Syllabus</a></li>
+                        <li><a href="#library">Library</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#departments">Departments</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#cse">Computer Science & Engineering</a></li>
+                        <li><a href="#ee">Electrical Engineering</a></li>
+                        <li><a href="#entc">Electronics & Computer Engineering</a></li>
+                        <li><a href="#me">Mechanical Engineering</a></li>
+                        <li><a href="#ce">Civil Engineering</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#placement">Placement</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#training">Training & Placements</a></li>
+                        <li><a href="#recruiters">Placement Recruiters</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#research">Research</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#journal">Journal</a></li>
+                        <li><a href="#patents">Patents</a></li>
+                        <li><a href="#projects">Funded Project</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#campus">Campus Life</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#organizations">Student Organizations</a></li>
+                        <li><a href="#sports">Sports</a></li>
+                        <li><a href="#fests">Fests</a></li>
+                    </ul>
+                </li>
+                <li><a href="#news">News & Events</a></li>
+                <li><a href="#naac">NAAC</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="#alumni" class="nav-btn">Alumni</a>
+                <a href="#career" class="nav-btn">Career</a>
+                <a href="#admission" class="nav-btn btn-primary">Admission</a>
+                <a href="#contact" class="nav-btn">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <section class="hero-slider">
+        <div class="slider-container">
+            <div class="slide active" style="background: linear-gradient(rgba(15, 52, 96, 0.7), rgba(22, 33, 62, 0.7)), url('welcome.jpeg') center/cover;">
+                <div class="slide-content">
+                    <h1>Welcome to SITCOE</h1>
+                    <p>Excellence in Engineering Education</p>
+                </div>
+            </div>
+            <div class="slide" style="background: linear-gradient(rgba(102, 126, 234, 0.7), rgba(118, 75, 162, 0.7)), url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=1920') center/cover;">
+                <div class="slide-content">
+                    <h1>Innovation & Research</h1>
+                    <p>Shaping Future Engineers</p>
+                </div>
+            </div>
+            <div class="slide" style="background: linear-gradient(rgba(22, 33, 62, 0.7), rgba(15, 52, 96, 0.7)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1920') center/cover;">
+                <div class="slide-content">
+                    <h1>World-Class Infrastructure</h1>
+                    <p>State-of-the-art Facilities</p>
+                </div>
+            </div>
+        </div>
+        <button class="slider-btn prev" id="prevSlide">‹</button>
+        <button class="slider-btn next" id="nextSlide">›</button>
+        <div class="slider-dots" id="sliderDots"></div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="container">
+            <div class="quick-link-card">
+                <div class="icon">📚</div>
+                <h3>Academics</h3>
+                <p>Explore our academic programs and curriculum</p>
+            </div>
+            <div class="quick-link-card">
+                <div class="icon">🎓</div>
+                <h3>Admissions</h3>
+                <p>Join our community of excellence</p>
+            </div>
+            <div class="quick-link-card">
+                <div class="icon">💼</div>
+                <h3>Placements</h3>
+                <p>Outstanding career opportunities</p>
+            </div>
+            <div class="quick-link-card">
+                <div class="icon">🔬</div>
+                <h3>Research</h3>
+                <p>Innovation and cutting-edge research</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About SITCOE</h2>
+                    <p>Sharad Institute of Technology College of Engineering (SITCOE) is a premier engineering institution committed to providing quality technical education. Established under the aegis of Shri Shamrao Patil Yadravkar Educational & Charitable Trust, the institute has been at the forefront of engineering education.</p>
+                    <p>Our institution is recognized for its academic excellence, state-of-the-art infrastructure, experienced faculty, and strong industry partnerships. We are committed to nurturing technically competent and socially responsible engineers.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h3>25+</h3>
+                            <p>Years of Excellence</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>9</h3>
+                            <p>Departments</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>95%</h3>
+                            <p>Placement Rate</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>200+</h3>
+                            <p>Faculty Members</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&q=80&w=800" alt="College Campus" style="width: 100%; height: 400px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Events -->
+    <section class="news-events">
+        <div class="container">
+            <h2>Latest News & Events</h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=600" alt="Technical Symposium" style="width: 100%; height: 200px; object-fit: cover; display: block;">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">March 25, 2026</span>
+                        <h3>Technical Symposium 2026</h3>
+                        <p>Annual technical fest showcasing student innovations and research projects.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=600" alt="Lecture Series" style="width: 100%; height: 200px; object-fit: cover; display: block;">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">March 20, 2026</span>
+                        <h3>Industry Expert Lecture Series</h3>
+                        <p>Leading industry professionals share insights on emerging technologies.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=600" alt="Research Publication" style="width: 100%; height: 200px; object-fit: cover; display: block;">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">March 15, 2026</span>
+                        <h3>Research Paper Publication</h3>
+                        <p>Faculty members publish research in international journals.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments -->
+    <section class="departments">
+        <div class="container">
+            <h2>Our Departments</h2>
+            <div class="dept-grid">
+                <div class="dept-card">
+                    <div class="dept-icon">💻</div>
+                    <h3>Computer Science & Engineering</h3>
+                    <p>Leading the way in software development and AI</p>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-icon">⚡</div>
+                    <h3>Electrical Engineering</h3>
+                    <p>Power systems and electrical innovations</p>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-icon">📡</div>
+                    <h3>Electronics & Computer Engineering</h3>
+                    <p>Electronics and communication excellence</p>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-icon">⚙️</div>
+                    <h3>Mechanical Engineering</h3>
+                    <p>Innovation in mechanical systems</p>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-icon">🏗️</div>
+                    <h3>Civil Engineering</h3>
+                    <p>Building sustainable infrastructure</p>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-icon">🤖</div>
+                    <h3>Mechatronics Engineering</h3>
+                    <p>Integration of mechanical and electronics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>About SITCOE</h3>
+                    <p>Sharad Institute of Technology College of Engineering is committed to excellence in engineering education and research.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">Facebook</a>
+                        <a href="#" class="social-icon">Twitter</a>
+                        <a href="#" class="social-icon">LinkedIn</a>
+                        <a href="#" class="social-icon">Instagram</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#academics">Academics</a></li>
+                        <li><a href="#admissions">Admissions</a></li>
+                        <li><a href="#placements">Placements</a></li>
+                        <li><a href="#research">Research</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li>📍 Ichalkaranji, Maharashtra</li>
+                        <li>📞 Toll Free: 1800-233-1419</li>
+                        <li>📞 (2322)- 253000/01</li>
+                        <li>📧 contact@sitcoe.ac.in</li>
+                        <li>🆔 Institute Code: EN-6317</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Important Links</h3>
+                    <ul>
+                        <li><a href="#naac">NAAC</a></li>
+                        <li><a href="#nirf">NIRF</a></li>
+                        <li><a href="#aicte">AICTE Approvals</a></li>
+                        <li><a href="#feedback">Feedback</a></li>
+                        <li><a href="#grievance">Grievance Redressal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SITCOE Engineering College. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const navButtons = document.querySelector('.nav-buttons');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            navButtons.classList.toggle('active');
+            
+            const spans = mobileMenuToggle.querySelectorAll('span');
+            if (navMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+            } else {
+                spans[0].style.transform = '';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = '';
+            }
+        });
+
+        // Mobile Dropdown Toggle
+        const dropdowns = document.querySelectorAll('.dropdown');
+        dropdowns.forEach(dropdown => {
+            const link = dropdown.querySelector('a');
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 968) {
+                    e.preventDefault();
+                    dropdown.classList.toggle('active');
+                }
+            });
+        });
+
+        // Hero Slider
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        const dotsContainer = document.getElementById('sliderDots');
+
+        let currentSlide = 0;
+        let slideInterval;
+
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                dots[index].classList.remove('active');
+            });
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlides();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlides();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlides();
+            resetInterval();
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            resetInterval();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            resetInterval();
+        });
+
+        slideInterval = setInterval(nextSlide, 5000);
+
+        const sliderContainer = document.querySelector('.hero-slider');
+        sliderContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        sliderContainer.addEventListener('mouseleave', () => slideInterval = setInterval(nextSlide, 5000));
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    const offsetTop = target.offsetTop - 100;
+                    window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+                    
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        navButtons.classList.remove('active');
+                        const spans = mobileMenuToggle.querySelectorAll('span');
+                        spans[0].style.transform = '';
+                        spans[1].style.opacity = '1';
+                        spans[2].style.transform = '';
+                    }
+                }
+            });
+        });
+
+        // Navigation scroll effect
+        let lastScroll = 0;
+        const nav = document.querySelector('.main-nav');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                nav.style.boxShadow = '0 4px 10px rgba(0,0,0,0.2)';
+            } else {
+                nav.style.boxShadow = '0 2px 5px rgba(0,0,0,0.1)';
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
